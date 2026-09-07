@@ -1,0 +1,58 @@
+<div class="pay-bg">
+  <div class="pay-card">
+    <!-- Header -->
+    <div class="text-center">
+      <h2 class="pay-title">פרטי תשלום</h2>
+      <p class="pay-subtitle">השלם את הרכישה בצורה מאובטחת</p>
+    </div>
+
+    <!-- Card Preview -->
+    <div class="card-preview float-animation">
+      <div class="chip"></div>
+      <div class="card-number" id="cardNumberPreview">{{ cardNumberPreview || '•••• •••• •••• ••••' }}</div>
+      <div class="card-details">
+        <div>
+          <div class="card-label">Card Holder</div>
+          <div class="card-value" id="cardHolderPreview">{{ cardHolderPreview || 'YOUR NAME' }}</div>
+        </div>
+        <div>
+          <div class="card-label">Expires</div>
+          <div class="card-value" id="expiryPreview">{{ expiryPreview || 'MM/YY' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Form -->
+    <form class="pay-form" (ngSubmit)="submitOrder()" autocomplete="off">
+      <div class="input-group">
+        <input type="text" id="cardHolder" class="card-input" placeholder="" [(ngModel)]="cardHolder" name="cardHolder"
+          (input)="updateCardHolderPreview()" required maxlength="30" />
+        <label for="cardHolder" class="card-label-float">שם בעל הכרטיס</label>
+      </div>
+      <div class="input-group">
+        <input type="text" id="cardNumber" class="card-input" placeholder="" [(ngModel)]="cardNumber" name="cardNumber"
+          (input)="onCardNumberInput($event)" required maxlength="19" />
+        <label for="cardNumber" class="card-label-float">מספר כרטיס</label>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <input type="text" id="expiry" class="card-input" placeholder="" [(ngModel)]="expiry" name="expiry"
+            (input)="onExpiryInput($event)" required maxlength="5" />
+          <label for="expiry" class="card-label-float">תוקף</label>
+        </div>
+        <div class="input-group">
+          <input type="password" id="cvv" class="card-input" placeholder="" [(ngModel)]="cvv" name="cvv"
+            (input)="onCvvInput($event)" required maxlength="3" />
+          <label for="cvv" class="card-label-float">CVV</label>
+        </div>
+      </div>
+      <button type="submit" class="pay-btn">אישור הזמנה</button>
+    </form>
+    <div *ngIf="orderSuccess" class="success-msg">
+      ההזמנה בוצעה בהצלחה!
+    </div>
+    <div *ngIf="orderError" class="error-msg">
+      שגיאה בשליחת ההזמנה. נסה שוב.
+    </div>
+  </div>
+</div>

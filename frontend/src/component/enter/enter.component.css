@@ -1,0 +1,220 @@
+General Styles
+body {
+    /* background-color: #f5f5dc;  */
+    background-image: url("REKA_LOGIN.jpg");
+    color: #4a4a4a; 
+    font-family: Roboto, -apple-system, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+  }
+  
+  /* Container */
+  .container {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    direction: rtl; /* Add this line for right-to-left layout */
+  }
+  
+  /* Login and Register Sections */
+  .login-section,
+  .register-section {
+    width: 45%;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .login-section h2,
+  .register-section h2 {
+    color: #1d3557; /* Deep Blue */
+  }
+  
+  /* Input Fields and Select Boxes */
+  input[type="email"],
+  input[type="password"], /* Add this line */
+  input[type="date"],
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Make sure padding doesn't affect width */
+    color: #4a4a4a; /* Dark Gray */
+  }
+  
+  /* Buttons */
+  button {
+    background-color: #1d3557; /* Deep Blue */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #4a90e2; /* Light Blue */
+  }
+
+
+ 
+
+  
+/* General Styles */
+/* body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Jost', sans-serif;
+  background-image: url("REKA_LOGIN.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+ 
+}
+*/
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Jost', sans-serif;
+  background-image: url(REKA_LOGIN.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+ /* .back {
+  background-color: #E3E0D5;
+
+}  */
+
+.main {
+  width: 500px;
+  /*height: 500px;*/
+  height: 550px;
+  /* Increased height */
+  /* background: red; */
+  overflow: hidden;
+  /* background: url("/REKA_LOGIN.jpg") no-repeat center/cover; */
+  border-radius: 10px;
+  box-shadow: 5px 20px 50px #000;
+  margin-left: 50px;
+  /* Adjust this value to move the div */
+  margin-left: 150px;
+  margin-top: 70px;
+  margin-bottom: 70px;
+  
+}
+
+#chk {
+  display: none;
+}
+
+.signup {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+label {
+  color: #fff;
+  font-size: 2.3em;
+  justify-content: center;
+  display: flex;
+  margin: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .5s ease-in-out;
+}
+
+input {
+  width: 60%;
+  height: 10px;
+  background: #e0dede;
+  justify-content: center;
+  display: flex;
+  margin: 20px auto;
+  padding: 12px;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+}
+
+/* כפתורים */
+button {
+  width: 60%;
+  height: 40px;
+  margin: 10px auto;
+  justify-content: center;
+  display: block;
+  color: #fff;
+  background: #86B7B2;
+  font-size: 1em;
+  font-weight: bold;
+  margin-top: 30px;
+  outline: none;
+  border: none;
+  /* border-radius: 5px; עיגול פינות */
+  transition: .2s ease-in;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #86b796;
+}
+
+.login {
+  height: 460px;
+  background: #eee;
+  border-radius: 60% / 10%;
+  transform: translateY(-180px);
+  transition: .8s ease-in-out;
+}
+
+.login label {
+  color: #86B7B2;
+  transform: scale(.6);
+}
+
+/* הרשמה עולה למעלה */
+#chk:checked~.login {
+  transform: translateY(-600px);
+}
+
+#chk:checked~.login label {
+  transform: scale(1);
+}
+
+#chk:checked~.signup label {
+  transform: scale(.6);
+}
+
+.error-message {
+  padding: 10px;
+  background-color: #e74c3c;
+  color: #fff;
+  font-size: 20px;
+  width: 400px;
+  text-align: center;
+  position: fixed;
+  top: 80px;
+  right: -420px;
+  z-index: 9999;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0002;
+  transition: right 0.7s;
+}
+.error-message.show {
+  right: 0;
+}
+
+

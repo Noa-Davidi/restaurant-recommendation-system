@@ -1,0 +1,305 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Montserrat&display=swap"); */
+
+:root {
+  font-size: 16px;
+  color: white;
+  font-family: "Montserrat", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #000;
+}
+
+/* באנר */
+.banner {
+  width: 100vw;
+  min-height: 30vh;
+  background: linear-gradient(to left, #8942a8, #ba382f);
+  background-image: url(RECOM.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  overflow: hidden;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+.menu-btn {
+  position: fixed; /* במקום absolute */
+  top: 2rem;
+  left: 2rem;
+  border-radius: 10px;
+  padding: 0.7rem 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 1000; /* שיהיה מעל הכל */
+  width: 250px;
+  height: 50px;
+  margin: 10px auto;
+  justify-content: center;
+  display: block;
+  color: #fff;
+  background: #86B7B2;
+  font-size: 1em;
+  font-weight: bold;
+  margin-top: 30px;
+  outline: none;
+  border: none;
+  transition: .2s ease-in;
+}
+
+.menu-btn:hover {
+  background: #86b79a;
+}
+
+h2 {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-top: 2rem;
+  color: #ba382f;
+}
+
+/* עיקרי: כל קטגוריה בטור */
+.main-cart {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 90%;
+  margin: 0 auto;
+  align-items: center;
+  padding-bottom: 2rem;
+}
+
+/* כל ההמלצות בשורה */
+.recommend-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+  width: 100%;
+  align-items: stretch;
+  justify-items: center;
+}
+
+@media (max-width: 900px) {
+  .recommend-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .recommend-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100vw;
+    padding: 0;
+  }
+}
+
+/* עיצוב כרטיס המלצה */
+.card {
+  position: relative;
+  flex-shrink: 0;
+  height: 300px;
+  width: 200px;
+  background-color: rgba(1, 1, 1, 0.85);
+  backdrop-filter: blur(2px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 7px 5px -5px #4d4b4b;
+  transition: 0.5s;
+  box-sizing: border-box;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 1.08em;
+  margin: 0;
+}
+
+/* details מוסתר כברירת מחדל, מוצג רק ב-hover */
+.card .details {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #2e2f33e6;
+  border-radius: 20px;
+  padding: 20px;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+  text-align: center;
+}
+
+.main-cart .card:hover {
+  height: 450px;
+  width: 260px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.main-cart .card:hover .details {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* שאר עיצובי הכרטיס */
+.card .product-name,
+.card .card-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #86B7B2;
+  margin-bottom: 0.2em;
+  text-align:center ;
+}
+
+.card .card-details,
+.card .wrapper p {
+  color: #e0e0e0;
+  font-size: 1em;
+  margin-bottom: 0.2em;
+  word-break: break-word;
+}
+
+.card .product-price,
+.card .card-price {
+  color: #86b796;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.card .img-container {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #444;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.card .product-img,
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+  background: #444;
+}
+
+.card .card-actions,
+.card .purchase {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+
+.card .card-actions button,
+.card .add-btn {
+  background: #86B7B2;
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.4em 1.2em;
+  font-size: 1em;
+  font-weight: bold;
+  transition: background 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.card .card-actions button:hover,
+.card .add-btn:hover {
+  background: #86b796;
+}
+
+/* רספונסיביות למסכים קטנים */
+@media (max-width: 900px) {
+  .main-cart {
+    width: 98vw;
+    gap: 1.2rem;
+  }
+  .recommend-row {
+    justify-content: center;
+    gap: 1rem;
+  }
+  .card {
+    width: 45vw;
+    min-width: 160px;
+    height: 260px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 600px) {
+  .banner {
+    padding: 2rem 0.5rem;
+    min-height: 20vh;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .menu-btn {
+    width: 90vw;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1em;
+    padding: 0.5rem 1rem;
+    top: 1rem;
+  }
+  .main-cart {
+    width: 100vw;
+    padding: 0 0.5rem 2rem 0.5rem;
+    gap: 1.2rem;
+  }
+  .recommend-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100vw;
+    padding: 0;
+  }
+  .card {
+    width: 90vw;
+    min-width: 120px;
+    height: auto;
+    font-size: 0.95em;
+    padding: 0.8rem 0.5rem 0.7rem 0.5rem;
+    transition: 0.5s;
+  }
+  .card .details {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    background-color: #2e2f33;
+    border-radius: 20px;
+    padding: 10px;
+    transition: none;
+    display: flex;
+  }
+}
+
+/* עיצוב כללי לכפתורים */
+button {
+  border: none;
+  background: none;
+  outline: none;
+  color: white;
+  cursor: pointer;
+  transition: 0.5s;
+}

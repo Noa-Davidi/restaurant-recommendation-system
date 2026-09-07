@@ -1,0 +1,79 @@
+<!-- <div class="cart-container">
+  <h2>סל הקניות שלך</h2>
+  <table *ngIf="cart.length > 0">
+    <thead>
+      <tr>
+        <th>שם מנה</th>
+        <th>מחיר</th>
+        <th>כמות</th>
+        <th>פעולות</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cart">
+        <td>{{item.name}}</td>
+        <td>{{item.price}} ₪</td>
+        <td>
+          <button (click)="decrease(item)">-</button>
+          {{item.quantity}}
+          <button (click)="increase(item)">+</button>
+        </td>
+        <td>
+          <button (click)="remove(item)">מחק</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="cart.length === 0">
+    הסל ריק
+  </div>
+  <hr *ngIf="cart.length > 0">
+  <div class="cart-total" *ngIf="cart.length > 0">
+    <strong>סך הכל: {{total}} ₪</strong>
+  </div>
+  <button *ngIf="cart.length > 0" (click)="goToPay()">לתשלום</button>
+</div> -->
+<div class="cart-bg">
+  <!-- Progress Bar -->
+  <div class="fixed top-0 left-0 w-full z-50">
+    <div id="progress-bar" class="progress-bar w-0"></div>
+  </div>
+
+  <div class="cart-container glass-effect gradient-border">
+    <h2 class="cart-title">סל הקניות שלך</h2>
+    <table *ngIf="cart.length > 0" class="glass-effect">
+      <thead>
+        <tr>
+          <th>שם מנה</th>
+          <th>מחיר</th>
+          <th>כמות</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cart" class="hover-scale" [attr.id]="item.name + '-card'">
+          <td>{{item.name}}</td>
+          <td>{{item.price}} ₪</td>
+          <td>
+            <button (click)="decrease(item)">-</button>
+            <span [attr.id]="item.name + '-quantity'">{{item.quantity}}</span>
+            <button (click)="increase(item)">+</button>
+          </td>
+          <td>
+            <button (click)="remove(item)">מחק</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="cart.length === 0" class="glass-effect empty-cart">
+      הסל ריק
+    </div>
+    <hr *ngIf="cart.length > 0">
+    <div class="cart-total glass-effect" *ngIf="cart.length > 0">
+      <strong>סך הכל: <span id="total">{{total}} ₪</span></strong>
+    </div>
+    <button *ngIf="cart.length > 0" (click)="goToPay()" class="pay-btn hover-scale">לתשלום</button>
+    <button (click)="goToMenu()">חזור לתפריט</button>
+    <button (click)="returnToRecomendation()">להמלצות שלי</button>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+
+.cart-bg {
+  min-height: 100vh;
+  background: url('shopCart.jpg') center/cover no-repeat fixed;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-container {
+  max-width: 700px;
+  margin: 60px auto 40px auto;
+  padding: 32px 24px;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(80,216,144,0.18);
+  position: relative;
+  z-index: 1;
+}
+
+.cart-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #779E26, #8DC2BA, #E6E3DA);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 28px;
+}
+
+.glass-effect {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.2);}
+
+.gradient-border {
+  /* background: linear-gradient(45deg, #779E26, #8DC2BA, #E6E3DA); */
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2));
+  background-size: 200% 200%;
+  animation: gradient 5s ease infinite;
+  padding: 2px;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hover-scale {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.10);
+}
+
+.progress-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #8DC2BA, #779E26);
+  transition: width 0.3s ease;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+  background: rgba(255,255,255,0.6);
+}
+th {
+  background: #f5f5dc;
+}
+button {
+  background-color: #8DC2BA;
+  color: white;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 0 2px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+button:hover {
+  background-color: #779E26;
+}
+.pay-btn {
+  width: 100%;
+  margin-top: 18px;
+  font-size: 1.2rem;
+  padding: 12px 0;
+  background: linear-gradient(45deg,#E6E3DA,#8DC2BA,#779E26,#8DC2BA,#E6E3DA);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 8px rgba(80,216,144,0.10);
+}
+.empty-cart {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #1d3557;
+  margin: 40px 0;
+}
+.cart-total {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  text-align: center;
+  color: #1d3557;
+;
+}
+.cart-total span {
+  font-weight: bold;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+}

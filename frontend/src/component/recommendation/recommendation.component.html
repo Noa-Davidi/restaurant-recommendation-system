@@ -1,0 +1,35 @@
+<div class="banner">
+  <button class="menu-btn" (click)="goToMenu()">לתפריט המלא 🍽️</button>
+  <ul class="box-area">
+    <li></li><li></li><li></li><li></li><li></li><li></li>
+  </ul>
+  <div class="main-cart">
+    <div class="recommend-row">
+      <div *ngFor="let product of recommendations" class="card" style="margin: 1rem;">
+        <div class="top-bar">
+          <i class="fab fa-apple"></i>
+          <em class="stocks">{{ product.source }}</em>
+        </div>
+        <strong class="product-name">{{ product.Name_of_the_dish }}</strong>
+        <div class="img-container">
+          <!-- <img class="product-img" [src]="product.imgSrc || 'https://via.placeholder.com/150'" alt="{{ product.Name_of_the_dish }}" /> -->
+          <div class="out-of-stock-cover" *ngIf="product.outOfStock"><span>Out Of Stock</span></div>
+        </div>
+        <div class="details">
+          <div class="wrapper">
+            <h5>{{ product.Name_of_the_dish }}</h5>
+            <p>{{ product.Dish_details }}</p>
+          </div>
+          <div class="purchase">
+            <p class="product-price">₪ {{ product.Cost }}</p>
+            <span class="btn-add">
+              <button (click)="addToCart(product)" class="add-btn">
+                הוסף <i class="fas fa-chevron-right"></i>
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

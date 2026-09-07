@@ -1,0 +1,54 @@
+
+<div class="conatiner">
+  <header>
+    <div class="header-logo">
+      <h1>תפריט</h1>
+    </div>
+  </header>
+
+  <div class="filters-container">
+    <label>
+      קטגוריה:
+      <select [(ngModel)]="selectedCategory" (change)="filterMenu()">
+        <option value="">הכל</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+      </select>
+    </label>
+    <label>
+      מחיר מקסימלי:
+      <input type="number" [(ngModel)]="maxPrice" (input)="filterMenu()" placeholder="לדוג' 50" min="0" />
+    </label>
+    <label>
+      חיפוש:
+      <input type="text" [(ngModel)]="search" (input)="filterMenu()" placeholder="חפש מנה או תיאור..." />
+    </label>
+  </div>
+
+  <button (click)="goToCart()">מעבר לסל ({{cart.length}})</button>
+  <button (click)="  returnToRecomendation()">להמלצות שלי</button>  
+  <div class="products-area">
+    <div *ngFor="let item of filteredMenu" class="product-box">
+      <div class="product-image"></div>
+      <div class="action-box">
+        <button (click)="addToCart(item)">הוסף לסל</button>
+      </div>
+      <div class="product-info">
+        <div class="info-head">
+          <span class="title">{{item.Name_of_the_dish}}</span>
+          <span class="price">₪{{item.Cost}}</span>
+        </div>
+        <div class="desc-info">
+          <p>{{item.Dish_details}}</p>
+        </div>
+        <div class="deatils-info">
+          <div class="size-info">
+            <span class="size-title">קטגוריה</span>
+            <div class="size-type">{{item.category}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>

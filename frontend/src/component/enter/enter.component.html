@@ -1,0 +1,242 @@
+
+
+<!--   
+  <div class="container">
+    <div class="login-section">
+      <h2>כניסה</h2>
+      <input type="password" placeholder="סיסמה" [(ngModel)]="password"><br>
+      <input type="email" placeholder="אימייל" [(ngModel)]="email"><br>
+      <button (click)="login()">כניסה</button>
+    </div>
+  
+    <div class="register-section">
+      <h2>הרשמה</h2>
+      <input type="password" placeholder="סיסמה" [(ngModel)]="password"><br>
+
+      <input type="date" placeholder="תאריך לידה" [(ngModel)]="birthDate"><br>
+  
+      <select [(ngModel)]="gender">
+        <option value="" disabled selected>מין</option>
+        <option value="1">זכר</option>
+        <option value="2">נקבה</option>
+      </select><br>
+      
+      <select [(ngModel)]="ethnicity">
+        <option value="" disabled selected>עדה</option>
+        <option value="1">פולני</option>
+        <option value="2">תמני</option>
+        <option value="3">פרסי</option>
+        <option value="4">אתיופי</option>
+        <option value="5">רוסי</option>
+        <option value="6">עירקי</option>
+        <option value="7">מרוקאי</option>
+        <option value="8">בוכרי</option>
+        <option value="9">שווצרי</option>
+        <option value="10">אחר</option>
+      </select><br>
+  
+      <select [(ngModel)]="country">
+        <option value="" disabled selected>ארץ מוצא</option>
+        <option value="1">ישראל</option>
+        <option value="2">ארצות הברית</option>
+        <option value="3">רוסיה</option>
+        <option value="4">אוקראינה</option>
+        <option value="5">צרפת</option>
+        <option value="6">מרוקו</option>
+        <option value="7">עיראק</option>
+        <option value="8">איראן</option>
+        <option value="9">מצרים</option>
+        <option value="10">גרמניה</option>
+        <option value="11">אתיופיה</option>
+        <option value="12">ארגנטינה</option>
+        <option value="13">ברזיל</option>
+        <option value="14">דרום אפריקה</option>
+        <option value="15">אוסטרליה</option>
+        <option value="16">קנדה</option>
+        <option value="17">סין</option>
+        <option value="18">הודו</option>
+        <option value="19">יפן</option>
+        <option value="20">מקסיקו</option>
+        <option value="21">ספרד</option>
+        <option value="22">איטליה</option>
+        <option value="23">הולנד</option>
+        <option value="24">פולין</option>
+        <option value="25">רומניה</option>
+        <option value="26">טורקיה</option>
+        <option value="27">תימן</option>
+        <option value="28">סוריה</option>
+        <option value="29">לוקסנבורג</option>
+        <option value="30">אחר</option>
+      </select><br>
+  
+      <select [(ngModel)]="occupation">
+        <option value="" disabled selected>עיסוק</option>
+        <option value="1">מפתח תוכנה</option>
+        <option value="2">מורה</option>
+        <option value="3">רופא</option>
+        <option value="4">מהנדס</option>
+        <option value="5">אמן</option>
+        <option value="6">מוזיקאי</option>
+        <option value="7">סופר</option>
+        <option value="8">ספורטאי</option>
+        <option value="9">איש עסקים</option>
+        <option value="10">מדען</option>
+        <option value="11">שף</option>
+        <option value="12">שוטר</option>
+        <option value="13">כבאי</option>
+        <option value="14">אחות</option>
+        <option value="15">חקלאי</option>
+        <option value="16">פועל בניין</option>
+        <option value="17">חשמלאי</option>
+        <option value="18">שרברב</option>
+        <option value="19">נגר</option>
+        <option value="20">מכונאי</option>
+        <option value="21">נהג</option>
+        <option value="22">איש מכירות</option>
+        <option value="23">מנהל</option>
+        <option value="24">רואה חשבון</option>
+        <option value="25">עורך דין</option>
+        <option value="26">שופט</option>
+        <option value="27">פוליטיקאי</option>
+        <option value="28">סטודנט</option>
+        <option value="29">אחר</option>
+      </select><br>
+  
+      <input type="email" placeholder="אימייל" [(ngModel)]="email"><br>
+      <input type="password" placeholder="סיסמה" [(ngModel)]="password"><br> -->
+
+<!-- <button (click)="register()">הרשמה</button>
+    </div>
+  </div> -->
+<!-- 
+  <!DOCTYPE html>
+  <html>
+  -->
+<!-- 
+<head>
+  <title>Slide Navbar</title>
+</head>
+
+<body> -->
+<div class="error-message" [class.show]="showError" *ngIf="showError">
+  המייל או הסיסמה אינם נכונים. נסה שוב.
+</div>
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet"> -->
+
+<div class="back">
+  <div class="main">
+    <input type="checkbox" id="chk" aria-hidden="true">
+    <div class="signup">
+      <form>
+        <label style="text-align:center;color:#86B7B2;" for="chk" aria-hidden="true">Login</label>
+        <input type="email" name="email" placeholder="Email" required="" [(ngModel)]="email" name="email">
+        <input type="password" name="pswd" placeholder="Password" required="" [(ngModel)]="password" name="password">
+        <button (click)="login()">Login</button>
+        <!-- <button (click)="enterToRecom()">מעבר</button> -->
+      </form>
+    </div>
+
+    <div class="login">
+      <form>
+        <label for="chk" aria-hidden="true">Sign up</label>
+        <input type="password" name="pswd" placeholder="סיסמא" required="" [(ngModel)]="password" name="password">
+        <input type="date" placeholder="תאריך לידה" [(ngModel)]="birthDate" name="birthDate"><br>
+
+        <select [(ngModel)]="gender" name="gender">
+          <option value="" disabled selected>מין</option>
+          <option value="1">זכר</option>
+          <option value="2">נקבה</option>
+        </select><br>
+
+        <select [(ngModel)]="ethnicity" name="ethnicity">
+          <option value="" disabled selected>עדה</option>
+          <option value="1">פולני</option>
+          <option value="2">תמני</option>
+          <option value="3">פרסי</option>
+          <option value="4">אתיופי</option>
+          <option value="5">רוסי</option>
+          <option value="6">עירקי</option>
+          <option value="7">מרוקאי</option>
+          <option value="8">בוכרי</option>
+          <option value="9">שווצרי</option>
+          <option value="10">אחר</option>
+        </select><br>
+
+        <select [(ngModel)]="country" name="country">
+          <option value="" disabled selected>ארץ מוצא</option>
+          <option value="1">ישראל</option>
+          <option value="2">ארצות הברית</option>
+          <option value="3">רוסיה</option>
+          <option value="4">אוקראינה</option>
+          <option value="5">צרפת</option>
+          <option value="6">מרוקו</option>
+          <option value="7">עיראק</option>
+          <option value="8">איראן</option>
+          <option value="9">מצרים</option>
+          <option value="10">גרמניה</option>
+          <option value="11">אתיופיה</option>
+          <option value="12">ארגנטינה</option>
+          <option value="13">ברזיל</option>
+          <option value="14">דרום אפריקה</option>
+          <option value="15">אוסטרליה</option>
+          <option value="16">קנדה</option>
+          <option value="17">סין</option>
+          <option value="18">הודו</option>
+          <option value="19">יפן</option>
+          <option value="20">מקסיקו</option>
+          <option value="21">ספרד</option>
+          <option value="22">איטליה</option>
+          <option value="23">הולנד</option>
+          <option value="24">פולין</option>
+          <option value="25">רומניה</option>
+          <option value="26">טורקיה</option>
+          <option value="27">תימן</option>
+          <option value="28">סוריה</option>
+          <option value="29">לוקסנבורג</option>
+          <option value="30">אחר</option>
+        </select><br>
+
+        <select [(ngModel)]="occupation" name="occupation">
+          <option value="" disabled selected>עיסוק</option>
+          <option value="1">מפתח תוכנה</option>
+          <option value="2">מורה</option>
+          <option value="3">רופא</option>
+          <option value="4">מהנדס</option>
+          <option value="5">אמן</option>
+          <option value="6">מוזיקאי</option>
+          <option value="7">סופר</option>
+          <option value="8">ספורטאי</option>
+          <option value="9">איש עסקים</option>
+          <option value="10">מדען</option>
+          <option value="11">שף</option>
+          <option value="12">שוטר</option>
+          <option value="13">כבאי</option>
+          <option value="14">אחות</option>
+          <option value="15">חקלאי</option>
+          <option value="16">פועל בניין</option>
+          <option value="17">חשמלאי</option>
+          <option value="18">שרברב</option>
+          <option value="19">נגר</option>
+          <option value="20">מכונאי</option>
+          <option value="21">נהג</option>
+          <option value="22">איש מכירות</option>
+          <option value="23">מנהל</option>
+          <option value="24">רואה חשבון</option>
+          <option value="25">עורך דין</option>
+          <option value="26">שופט</option>
+          <option value="27">פוליטיקאי</option>
+          <option value="28">סטודנט</option>
+          <option value="29">אחר</option>
+        </select><br>
+        <input type="email" name="email" placeholder="מייל" required="" [(ngModel)]="email" name="email">
+
+        
+        <button (click)="register()">Sign up</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+<!-- </body> -->
+<!-- 
+  </html> -->
