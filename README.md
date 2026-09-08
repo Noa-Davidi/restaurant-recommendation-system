@@ -58,3 +58,5 @@ A full-stack restaurant recommendation system developed using Angular, Python, F
 
 \- `tmp2.csv` – customer data
 
+Note: The data used in this project was randomly generated for demonstration purposes. Therefore, the quality and accuracy of the recommendations cannot be reliably evaluated based on this dataset.
+
