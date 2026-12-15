@@ -8,7 +8,7 @@ from data import DataLoader
 import os
 
 app = Flask(__name__)
-CORS(app, resources={r"/*": {"origins": ["http://localhost:4200", "http://127.0.0.1:4200"]}}, supports_credentials=True)
+CORS(app, resources={r"/*": {"origins":["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"]}}, supports_credentials=True)
 
 # טעינת נתונים
 print("טוען נתוני לקוחות...")
@@ -44,21 +44,21 @@ data_loader = DataLoader("menu.csv", "order2.csv", "tmp2.csv")
 # ---------------------- API ----------------------
 
 @app.route('/data/customers', methods=['GET'])
-@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200"], supports_credentials=True)
+@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"], supports_credentials=True)
 def get_customers_data():
     print("API: שליפת נתוני לקוחות")
     customers_data = data_loader.load_customers_data().to_dict(orient='records')
     return jsonify(customers_data)
 
 @app.route('/data/orders', methods=['GET'])
-@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200"], supports_credentials=True)
+@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"], supports_credentials=True)
 def get_orders_data():
     print("API: שליפת נתוני הזמנות")
     orders_data = data_loader.load_orders_data().to_dict(orient='records')
     return jsonify(orders_data)
 
 @app.route('/data/menu', methods=['GET'])
-@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200"], supports_credentials=True)
+@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"], supports_credentials=True)
 def get_menu_data():
     print("API: שליפת תפריט")
     menu_data = data_loader.load_menu_data().to_dict(orient='records')
@@ -66,7 +66,7 @@ def get_menu_data():
     return jsonify(menu_data)
 
 @app.route('/recommend', methods=['POST', 'OPTIONS'])
-@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200"], supports_credentials=True)
+@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"], supports_credentials=True)
 def recommend():
     customer_data = request.get_json(silent=True) or {}
     email = (customer_data.get('mail') or '').strip()
@@ -90,7 +90,7 @@ def recommend():
     return jsonify({'email': email, 'recommendations': enriched})
 
 @app.route('/login', methods=['POST', 'OPTIONS'])
-@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200"], supports_credentials=True)
+@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"], supports_credentials=True)
 def login():
     login_data = request.get_json(silent=True) or {}
     email = (login_data.get('mail') or '').strip()
@@ -108,7 +108,7 @@ def login():
         return jsonify({'message': 'Invalid email or password.'}), 401
 
 @app.route('/customer', methods=['POST', 'OPTIONS'])
-@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200"], supports_credentials=True)
+@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"], supports_credentials=True)
 def create_customer():
     global customers_df  # הכרזה על המשתנה כ-global לפני כל שימוש בו
     customer_data = request.get_json(silent=True) or {}
@@ -134,7 +134,7 @@ def create_customer():
     return jsonify({'message': 'Customer created successfully.'}), 201
 
 @app.route('/order', methods=['POST', 'OPTIONS'])
-@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200"], supports_credentials=True)
+@cross_origin(origins=["http://localhost:4200", "http://127.0.0.1:4200", "https://restaurant-recommendation-system.netlify.app"], supports_credentials=True)
 def create_order():
     order_data = request.get_json(silent=True) or {}
     customer_mail = order_data.get('mail')
