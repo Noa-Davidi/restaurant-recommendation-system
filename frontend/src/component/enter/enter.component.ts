@@ -1,4 +1,4 @@
-
+import { environment } from '../../environments/environment';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule, DatePipe } from '@angular/common';
@@ -115,7 +115,7 @@ login() {
     mail: cleanEmail
   };
 
-  this.http.post('http://localhost:5000/login', loginData)
+  this.http.post(`${environment.apiUrl}/login`, loginData)
     .subscribe(
       (response) => {
         
@@ -151,7 +151,7 @@ register() {
     mail: cleanEmail,
   };
 
-  this.http.post('http://localhost:5000/customer', registerData)
+  this.http.post(`${environment.apiUrl}/customer`, registerData)
     .subscribe(
       (response) => {
         this.userService.setUserMail(cleanEmail);
