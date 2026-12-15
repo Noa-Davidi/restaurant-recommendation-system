@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart.service';
+import { environment } from '../../environments/environment';
 
 interface MenuItem {
   Name_of_the_dish: string;
@@ -51,7 +52,7 @@ export class MenuComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.http.get<MenuItem[]>('http://127.0.0.1:5000/data/menu').subscribe(data => {
+    this.http.get<MenuItem[]>(`${environment.apiUrl}/data/menu`).subscribe(data => {
       console.log('Menu data:', data);
       this.menu = data;
       this.filteredMenu = data;
@@ -118,7 +119,7 @@ export class MenuComponent implements OnInit {
 
 
   menuView() {
-    this.http.get('http://127.0.0.1:5000/data/menu');
+    this.http.get(`${environment.apiUrl}/data/menu`);
   }
 
   getMenuByCategory() {
