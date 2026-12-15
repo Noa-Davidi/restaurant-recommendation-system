@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { UserService } from '../../services/user.service';
 import { provideHttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-pay',
@@ -83,7 +84,7 @@ export class PayComponent {
     };
     console.log('Sending orderData:', orderData);
   
-    this.http.post('http://127.0.0.1:5000/order', orderData).subscribe({
+    this.http.post(`${environment.apiUrl}/order`, orderData).subscribe({
       next: () => {
         this.orderSuccess = true;
         this.orderError = false;
