@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { UserService } from '../../services/user.service';
 import { Router } from '@angular/router';
 import { CartService } from '../../services/cart.service';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-recommendation',
@@ -31,7 +32,7 @@ export class RecommendationComponent implements OnInit {
   
   getRecommendations(): void {
     const email = this.userService.getUserMail() || localStorage.getItem('userMail') || '';
-    this.http.post<any>('http://localhost:5000/recommend', { mail: email })
+    this.http.post<any>(`${environment.apiUrl}/recommend`, { mail: email })
       .subscribe(
         (response) => {
           // אם השרת מחזיר recommendations כאובייקט של קטגוריות
