@@ -14,10 +14,6 @@ interface MenuItem {
   Cost: number;
 }
 
-interface CartItem extends MenuItem {
-  quantity: number;
-}
-
 @Component({
   selector: 'app-menu',
   templateUrl: './menu.component.html',
@@ -28,6 +24,7 @@ interface CartItem extends MenuItem {
 export class MenuComponent implements OnInit {
   menu: MenuItem[] = [];
   filteredMenu: MenuItem[] = [];
+
   categories: string[] = [
     'ארוחות בוקר',
     'מנות פתיחה',
@@ -38,12 +35,10 @@ export class MenuComponent implements OnInit {
     'מסיבת פנקייקים',
     'קינוחים'
   ];
+
   search = '';
   selectedCategory = '';
   maxPrice: number | null = null;
-
-  cart: CartItem[] = [];
-  showCart = false;
 
   constructor(
     private http: HttpClient,
@@ -59,54 +54,36 @@ export class MenuComponent implements OnInit {
     });
   }
 
+  get cartCount(): number {
+    return this.cartService.getCart().length;
+  }
+
   filterMenu() {
     this.filteredMenu = this.menu.filter(item => {
-      const matchesCategory = this.selectedCategory ? item.category === this.selectedCategory : true;
-      const matchesPrice = this.maxPrice !== null && this.maxPrice !== undefined && this.maxPrice !== 0 ? item.Cost <= this.maxPrice : true;
-      const matchesSearch = this.search ? (
-        item.Name_of_the_dish.includes(this.search) ||
-        item.Dish_details.includes(this.search)
-      ) : true;
+      const matchesCategory = this.selectedCategory
+        ? item.category === this.selectedCategory
+        : true;
+
+      const matchesPrice =
+        this.maxPrice !== null && this.maxPrice !== 0
+          ? item.Cost <= this.maxPrice
+          : true;
+
+      const matchesSearch = this.search
+        ? item.Name_of_the_dish.includes(this.search) ||
+          item.Dish_details.includes(this.search)
+        : true;
+
       return matchesCategory && matchesPrice && matchesSearch;
     });
   }
 
   addToCart(item: MenuItem) {
-    // עדכון הסל המקומי (לשימוש מיידי בתצוגה)
-    const found = this.cart.find(ci => ci.Name_of_the_dish === item.Name_of_the_dish);
-    if (found) {
-      found.quantity++;
-    } else {
-      this.cart.push({ ...item, quantity: 1 });
-    }
-    this.showCart = true;
-
-    // עדכון הסל הגלובלי (CartService)
     this.cartService.addItem({
       name: item.Name_of_the_dish,
       price: item.Cost,
       quantity: 1
     });
-  }
-
-  removeFromCart(item: CartItem) {
-    this.cart = this.cart.filter(ci => ci.Name_of_the_dish !== item.Name_of_the_dish);
-  }
-
-  increaseQty(item: CartItem) {
-    item.quantity++;
-  }
-
-  decreaseQty(item: CartItem) {
-    if (item.quantity > 1) {
-      item.quantity--;
-    } else {
-      this.removeFromCart(item);
-    }
-  }
-
-  get totalPrice(): number {
-    return this.cart.reduce((sum, item) => sum + item.Cost * item.quantity, 0);
   }
 
   goToCart() {
@@ -117,21 +94,23 @@ export class MenuComponent implements OnInit {
     this.router.navigate(['/recommendations']);
   }
 
-
   menuView() {
     this.http.get(`${environment.apiUrl}/data/menu`);
   }
 
   getMenuByCategory() {
     const grouped: { [key: string]: any[] } = {};
+
     for (const item of this.filteredMenu) {
       const cat = item.category || 'ללא קטגוריה';
+
       if (!grouped[cat]) {
         grouped[cat] = [];
       }
+
       grouped[cat].push(item);
     }
+
     return grouped;
   }
-
 }

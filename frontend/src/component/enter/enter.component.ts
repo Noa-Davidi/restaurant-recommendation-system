@@ -5,6 +5,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { UserService } from '../../services/user.service';
 import { Router } from '@angular/router'; // Import the Router
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-enter',
@@ -29,7 +30,8 @@ export class EnterComponent {
     private http: HttpClient,
     public userService: UserService, 
     private router: Router, 
-    private datePipe: DatePipe
+    private datePipe: DatePipe,
+    private cartService: CartService
   ) 
   {
     // public name: שם הסרביס
@@ -119,9 +121,13 @@ login() {
     .subscribe(
       (response) => {
         
-        // שמור את המייל גם בסרביס וגם ב-localStorage באותיות קטנות וללא רווחים
-        this.userService.setUserMail(cleanEmail);
-        localStorage.setItem('userMail', cleanEmail);
+        // נקה את העגלה הקודמת
+this.cartService.clearCart();
+localStorage.removeItem('orderDishes');
+
+// שמור את המייל של המשתמש החדש
+this.userService.setUserMail(cleanEmail);
+localStorage.setItem('userMail', cleanEmail);
 
         console.log('Login successful', response);
         this.router.navigate(['/recommendations']);
@@ -154,6 +160,11 @@ register() {
   this.http.post(`${environment.apiUrl}/customer`, registerData)
     .subscribe(
       (response) => {
+        // נקה את העגלה הקודמת
+        this.cartService.clearCart();
+        localStorage.removeItem('orderDishes');
+
+        // שמור את המייל של המשתמש החדש
         this.userService.setUserMail(cleanEmail);
         localStorage.setItem('userMail', cleanEmail);
 

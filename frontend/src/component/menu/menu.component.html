@@ -24,8 +24,8 @@
     </label>
   </div>
 
-  <button (click)="goToCart()">מעבר לסל ({{cart.length}})</button>
-  <button (click)="  returnToRecomendation()">להמלצות שלי</button>  
+<button (click)="goToCart()">מעבר לסל ({{cartCount}})</button>
+<button (click)="  returnToRecomendation()">להמלצות שלי</button>  
   <div class="products-area">
     <div *ngFor="let item of filteredMenu" class="product-box">
       <div class="product-image"></div>

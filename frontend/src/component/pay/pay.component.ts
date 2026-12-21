@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { UserService } from '../../services/user.service';
 import { provideHttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-pay',
@@ -33,7 +34,11 @@ export class PayComponent {
   orderDate: string = new Date().toISOString().slice(0, 10);
   orderHour: string = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-  constructor(private http: HttpClient, private userService: UserService) {}
+  constructor(
+  private http: HttpClient,
+  private userService: UserService,
+  private cartService: CartService
+ ) {}
 
   updateCardHolderPreview() {
     this.cardHolderPreview = this.cardHolder || 'YOUR NAME';
@@ -88,6 +93,9 @@ export class PayComponent {
       next: () => {
         this.orderSuccess = true;
         this.orderError = false;
+        
+        // ניקוי העגלה ורשימת המנות לאחר הזמנה מוצלחת
+        this.cartService.clearCart();
         localStorage.removeItem('orderDishes');
       },
       error: (err) => {
