@@ -5,22 +5,19 @@
   font-family: 'Jost', sans-serif;
 }
 
-/* רקע העמוד */
 .back {
   min-height: 100vh;
   display: flex;
   justify-content: flex-start;
   align-items: center;
   box-sizing: border-box;
-  padding-left: 12%;
-
+  padding: 20px 0 20px 12%;
   background-image: url('./REKA_LOGIN.jpg');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center center;
 }
 
-/* הכרטיס המרכזי */
 .main {
   width: 500px;
   height: 600px;
@@ -41,38 +38,36 @@
   height: 100%;
 }
 
-/* כותרות */
 label {
   color: #fff;
   font-size: 2.3em;
   justify-content: center;
   display: flex;
-  margin: 50px;
+  margin: 25px 0;
   font-weight: bold;
   cursor: pointer;
   transition: .5s ease-in-out;
 }
 
-/* שדות הקלט */
 input:not([type="checkbox"]) {
-  width: 60%;
-  height: 10px;
+  width: 65%;
+  height: 38px;
   background: #e0dede;
   display: block;
-  margin: 20px auto;
-  padding: 12px;
+  margin: 12px auto;
+  padding: 8px 12px;
   border: none;
   outline: none;
   border-radius: 5px;
   box-sizing: border-box;
 }
 
-/* תיבות בחירה */
 select {
   width: 65%;
+  height: 38px;
   display: block;
-  margin: 20px auto;
-  padding: 8px;
+  margin: 12px auto;
+  padding: 6px 8px;
   background: #e0dede;
   border: none;
   border-radius: 5px;
@@ -80,11 +75,10 @@ select {
   box-sizing: border-box;
 }
 
-/* כפתורים */
 button {
   width: 60%;
   height: 40px;
-  margin: 30px auto 10px;
+  margin: 18px auto 10px;
   display: block;
   color: #fff;
   background: #86B7B2;
@@ -100,21 +94,22 @@ button:hover {
   background: #86b796;
 }
 
-/* פאנל ההרשמה */
 .login {
   height: 460px;
   background: #eee;
   border-radius: 60% / 10%;
   transform: translateY(-180px);
   transition: .8s ease-in-out;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .login label {
   color: #86B7B2;
   transform: scale(.6);
+  margin: 20px 0;
 }
 
-/* האנימציה בין התחברות להרשמה */
 #chk:checked ~ .login {
   transform: translateY(-600px);
 }
@@ -127,7 +122,6 @@ button:hover {
   transform: scale(.6);
 }
 
-/* הודעות שגיאה */
 .error-message {
   padding: 10px;
   background-color: #e74c3c;
@@ -149,7 +143,6 @@ button:hover {
   right: 0;
 }
 
-/* התאמה למסכים קטנים */
 @media (max-width: 700px) {
   .back {
     justify-content: center;
