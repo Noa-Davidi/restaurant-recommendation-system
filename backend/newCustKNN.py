@@ -29,29 +29,43 @@ class newCust:
     #     self.scaler = StandardScaler()
     #     self.X_scaled = self.scaler.fit_transform(self.X)
 
-    
-
     def preprocess_data(self):
         today = pd.Timestamp.today()
 
-        # נסה לפרסר את born_date; אם לא תקין - יתקבל NaT
+        # המרת תאריכי הלידה לתאריכים תקינים
         self.customers_df['born_date_parsed'] = pd.to_datetime(
-            self.customers_df.get('born_date', pd.Series([])),
+            self.customers_df.get('born_date', pd.Series(index=self.customers_df.index)),
             dayfirst=True,
             errors='coerce'
         )
 
-        # דווח על שורות בעייתיות (אופציונלי, שימושי לדיבוג)
-        invalid = self.customers_df[self.customers_df['born_date_parsed'].isna()]
-        if not invalid.empty:
-            print("Rows with missing/invalid born_date:", invalid.index.tolist())
-            # להדפיס דוגמאות:
-            print(invalid[['born_date']].head(10))
+        # חישוב גיל
+        self.customers_df['age'] = (
+                today.year - self.customers_df['born_date_parsed'].dt.year
+        )
 
-        # חשב גיל; שים None/NaN כשאין born_date תקין
-        self.customers_df['age'] = (today.year - self.customers_df['born_date_parsed'].dt.year)
-        # שמירה על ערכים חסרים במקום מספר לא נכון
-        self.customers_df.loc[self.customers_df['born_date_parsed'].isna(), 'age'] = None
+        # התכונות שמשמשות את מודל KNN
+        features = ['age', 'gender', 'eda', 'Country_of_origin', 'Profession']
+
+        # המרת כל התכונות לערכים מספריים
+        for feature in features:
+            self.customers_df[feature] = pd.to_numeric(
+                self.customers_df[feature], errors='coerce'
+            )
+
+            # השלמת ערכים חסרים באמצעות החציון
+            median_value = self.customers_df[feature].median()
+            self.customers_df[feature] = self.customers_df[feature].fillna(median_value)
+
+        # שמירת הנתונים לאחר העיבוד
+        self.X = self.customers_df[features].copy()
+
+        # אתחול ואימון ה-Scaler
+        self.scaler = StandardScaler()
+        self.X_scaled = self.scaler.fit_transform(self.X)
+
+        print("הנתונים עובדו בהצלחה.")
+        print("מספר הלקוחות:", len(self.X))
 
         # אם צריך גיל כ-int ו/או למלא ערכים חסרים:
         # self.customers_df['age'] = self.customers_df['age'].fillna(-1).astype(int)
@@ -85,8 +99,17 @@ class newCust:
         if similar_customers_orders.empty:
             print(f"לא נמצאה היסטוריית הזמנות ללקוחות הדומים.")
             return []
-        similar_customers_orders['orderHour'] = pd.to_datetime(similar_customers_orders['orderHour'], format='%H:%M:%S').dt.hour
-        similar_customers_orders['orderDate'] = pd.to_datetime(similar_customers_orders['orderDate'], format='%d/%m/%Y %H:%M')
+        similar_customers_orders['orderHour'] = pd.to_datetime(
+            similar_customers_orders['orderHour'],
+            format='mixed',
+            errors='coerce'
+        ).dt.hour
+        similar_customers_orders['orderDate'] = pd.to_datetime(
+            similar_customers_orders['orderDate'],
+            format='mixed',
+            dayfirst=True,
+            errors='coerce'
+        )
         recommended_dishes = []
         for index, row in similar_customers_orders.iterrows():
             dish = row['Name_of_the_dish']
