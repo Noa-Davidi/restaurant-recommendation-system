@@ -24,6 +24,8 @@ interface MenuItem {
 export class MenuComponent implements OnInit {
   menu: MenuItem[] = [];
   filteredMenu: MenuItem[] = [];
+  showToast = false;
+  toastMessage = '';
 
   categories: string[] = [
     'ארוחות בוקר',
@@ -84,6 +86,13 @@ export class MenuComponent implements OnInit {
       price: item.Cost,
       quantity: 1
     });
+
+    this.toastMessage = `${item.Name_of_the_dish} נוספה לסל!`;
+    this.showToast = true;
+
+    setTimeout(() => {
+      this.showToast = false;
+    }, 2000);
   }
 
   goToCart() {

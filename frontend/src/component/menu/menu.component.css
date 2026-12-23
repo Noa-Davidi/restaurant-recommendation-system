@@ -232,3 +232,36 @@ button:hover {
     padding: 0 8px 12px 8px;
   }
 }
+/* קופצת-הודעת טוסט */
+.toast-message {
+  position: fixed;
+  top: 25px;
+  right: 50%;
+  transform: translateX(50%);
+  background-color: #86B7B2;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 1000;
+  direction: rtl;
+  animation: toastAppear 0.3s ease-in-out;
+}
+
+.toast-message span {
+  margin-left: 8px;
+  font-size: 20px;
+}
+
+@keyframes toastAppear {
+  from {
+    opacity: 0;
+    transform: translate(50%, -15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(50%, 0);
+  }
+}

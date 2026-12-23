@@ -24,6 +24,8 @@ export class RecommendationComponent implements OnInit {
   ) { }
 
     recommendations: any[] = [];
+    showToast = false;
+    toastMessage = '';
 
 
   ngOnInit(): void {
@@ -63,9 +65,15 @@ export class RecommendationComponent implements OnInit {
     this.cartService.addItem({
       name: product.Name_of_the_dish,
       price: product.Cost,
-      // imgSrc: product.imgSrc || '',
       quantity: 1
     });
+
+    this.toastMessage = `${product.Name_of_the_dish} נוספה לסל!`;
+    this.showToast = true;
+
+    setTimeout(() => {
+      this.showToast = false;
+    }, 2000);
   }
 
   goToMenu(): void {

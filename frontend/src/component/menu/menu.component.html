@@ -1,5 +1,9 @@
 
 <div class="conatiner">
+  <div class="toast-message" *ngIf="showToast">
+    <span>✓</span>
+    {{ toastMessage }}
+  </div>
   <header>
     <div class="header-logo">
       <h1>תפריט</h1>

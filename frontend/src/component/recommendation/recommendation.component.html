@@ -1,4 +1,8 @@
 <div class="banner">
+  <div class="toast-message" *ngIf="showToast">
+    <span>✓</span>
+    {{ toastMessage }}
+  </div>
   <button class="menu-btn" (click)="goToMenu()">לתפריט המלא 🍽️</button>
   <ul class="box-area">
     <li></li><li></li><li></li><li></li><li></li><li></li>
